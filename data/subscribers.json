@@ -1,0 +1,17 @@
+[
+  {
+    "name": "John Smith",
+    "email": "john.smith@techcorp.com",
+    "company": "Tech Corp Solutions"
+  },
+  {
+    "name": "Sarah Johnson",
+    "email": "sarah.johnson@marketing.io",
+    "company": "Marketing Innovations"
+  },
+  {
+    "name": "Michael Chen",
+    "email": "m.chen@enterprise.com",
+    "company": "Enterprise Systems Inc"
+  }
+]

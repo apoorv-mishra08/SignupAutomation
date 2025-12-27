@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+.env
+
+# Build and Distribution
+build/
+dist/
+*.spec
+
+# Project specific
+logs/
+results/
+screenshots/
+*.csv
+*.json
+!data/*.json
+!SYSTEM_STATUS.json
