@@ -1,0 +1,1379 @@
+\documentclass[12pt, a4paper]{article}
+
+% Packages
+\usepackage[utf-8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{enumerate}
+\usepackage{setspace}
+
+% Configure listings for code
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{gray},
+    backgroundcolor=\color{gray!5},
+    numbers=none,
+    keywordstyle=\color{blue},
+    commentstyle=\color{gray},
+    stringstyle=\color{red},
+    showstringspaces=false
+}
+
+% Colors
+\definecolor{darkblue}{rgb}{0,0,0.5}
+\definecolor{darkgreen}{rgb}{0,0.5,0}
+\definecolor{darkred}{rgb}{0.5,0,0}
+\definecolor{lightgray}{rgb}{0.95,0.95,0.95}
+\definecolor{warningcolor}{rgb}{1,0.8,0}
+
+% Header and Footer
+\pagestyle{fancy}
+\fancyhf{}
+\rhead{\textit{Newsletter Subscription Automation Tool}}
+\lhead{\textbf{Complete Setup Guide}}
+\cfoot{\thepage}
+
+% Custom environments
+\newenvironment{cmdbox}{%
+    \begin{tcolorbox}[colback=lightgray, colframe=darkblue, left=8pt, right=8pt, top=8pt, bottom=8pt, arc=4pt]
+}{%
+    \end{tcolorbox}
+}
+
+\newenvironment{warningbox}{%
+    \begin{tcolorbox}[colback=warningcolor!20, colframe=warningcolor, left=8pt, right=8pt, top=8pt, bottom=8pt, arc=4pt]
+}{%
+    \end{tcolorbox}
+}
+
+\newenvironment{successbox}{%
+    \begin{tcolorbox}[colback=green!10, colframe=darkgreen, left=8pt, right=8pt, top=8pt, bottom=8pt, arc=4pt]
+}{%
+    \end{tcolorbox}
+}
+
+% Title
+\title{\textbf{\Large Newsletter Subscription Automation Tool} \\ \textbf{\large Complete Setup \& Usage Guide for Beginners}}
+\author{A Step-by-Step Guide for Windows and macOS Users}
+\date{\today}
+
+% Document
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+% Introduction Section
+\section{Welcome and Introduction}
+
+This document provides a complete, step-by-step guide for setting up and using the Newsletter Subscription Automation Tool. This guide is written for people who may have never used a terminal or command line before.
+
+\subsection{What This Tool Does}
+
+This tool automatically:
+\begin{enumerate}
+    \item Visits websites that have newsletter signup forms
+    \item Automatically detects where to enter your name, email, and company
+    \item Fills in the form with your information using artificial intelligence
+    \item Clicks the submit button automatically
+    \item Records whether the signup was successful or not
+\end{enumerate}
+
+\subsection{Why You Might Use This}
+
+\begin{itemize}
+    \item Subscribe multiple people to newsletters at once
+    \item Test that newsletter signup forms work correctly
+    \item Quickly subscribe to multiple newsletters without manually filling each form
+\end{itemize}
+
+\subsection{Important Note About Costs}
+
+This tool uses OpenAI's artificial intelligence service, which costs approximately \textbf{\$0.01 to \$0.05 per form} that it processes. You only pay for what you use, and you can set limits on your spending.
+
+\newpage
+
+% Prerequisites Section
+\section{Step 0: Check Your Computer (Prerequisites)}
+
+Before you begin, make sure your computer has the right software.
+
+\subsection{What You Need}
+
+\begin{itemize}
+    \item \textbf{Python 3.9 or higher} --- A programming language (we will install this)
+    \item \textbf{Internet connection} --- Required for the tool to work
+    \item \textbf{Administrator access} --- May be needed when installing software
+    \item \textbf{A text editor} --- To edit configuration files (Notepad, VS Code, etc.)
+\end{itemize}
+
+\subsection{Check If Python Is Installed}
+
+\subsubsection{On Windows:}
+
+\begin{enumerate}
+    \item \textbf{Press the Windows Key and type:} \\ \texttt{Command Prompt} or \texttt{PowerShell}
+    \item \textbf{Click} on \texttt{Command Prompt} or \texttt{PowerShell} to open it
+    \item \textbf{Type this command and press Enter:}
+\end{enumerate}
+
+\begin{cmdbox}
+\texttt{python --version}
+\end{cmdbox}
+
+\textbf{If you see:} \texttt{Python 3.9} or higher --- Great! Go to Step 1.
+
+\textbf{If you see:} \texttt{command not found} or \texttt{Python not recognized} --- You need to install Python. Go to \url{https://www.python.org/downloads} and download Python 3.11 or 3.12.
+
+\subsubsection{On macOS:}
+
+\begin{enumerate}
+    \item \textbf{Press Command Key (\keys{⌘}) and Space} to open Spotlight
+    \item \textbf{Type:} \texttt{Terminal}
+    \item \textbf{Press Enter} to open Terminal
+    \item \textbf{Type this command and press Enter:}
+\end{enumerate}
+
+\begin{cmdbox}
+\texttt{python3 --version}
+\end{cmdbox}
+
+\textbf{If you see:} \texttt{Python 3.9} or higher --- Great! Go to Step 1.
+
+\textbf{If you see:} \texttt{command not found} --- You need to install Python. 
+
+\textbf{For macOS, use Homebrew:}
+\begin{cmdbox}
+\texttt{/bin/bash -c "\$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"}
+\end{cmdbox}
+
+Then:
+\begin{cmdbox}
+\texttt{brew install python3.12}
+\end{cmdbox}
+
+\newpage
+
+% Step 1: Installation
+\section{Step 1: Download the Project}
+
+\subsection{Option A: If You Have Git Installed}
+
+\textbf{On Windows (in Command Prompt or PowerShell):}
+\begin{cmdbox}
+\begin{lstlisting}
+git clone https://github.com/apoorv-mishra08/SignupAutomation.git
+cd SignupAutomation/newsletter_scraper
+\end{lstlisting}
+\end{cmdbox}
+
+\textbf{On macOS (in Terminal):}
+\begin{cmdbox}
+\begin{lstlisting}
+git clone https://github.com/apoorv-mishra08/SignupAutomation.git
+cd SignupAutomation/newsletter_scraper
+\end{lstlisting}
+\end{cmdbox}
+
+\subsection{Option B: If You Already Have the Folder}
+
+\textbf{On Windows (in Command Prompt or PowerShell):}
+\begin{cmdbox}
+\texttt{cd c:\textbackslash Users\textbackslash YourUsername\textbackslash bot2\textbackslash newsletter\_scraper}
+\end{cmdbox}
+
+Replace \texttt{YourUsername} with your actual Windows username.
+
+\textbf{On macOS (in Terminal):}
+\begin{cmdbox}
+\texttt{cd /Users/YourUsername/path/to/newsletter\_scraper}
+\end{cmdbox}
+
+Replace \texttt{YourUsername} and the path with your actual location.
+
+\newpage
+
+% Step 2: Virtual Environment
+\section{Step 2: Create a Virtual Environment (Highly Recommended)}
+
+A virtual environment is like a separate workspace for this project. It keeps all the project's files and settings separate from the rest of your computer.
+
+\subsection{What Is a Virtual Environment?}
+
+Think of it like creating a sandbox where the project lives. All the tools and libraries this project needs stay in this sandbox and don't interfere with other projects or your system.
+
+\subsection{Create Virtual Environment}
+
+\subsubsection{On Windows:}
+
+\textbf{In Command Prompt or PowerShell, type:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python -m venv venv
+\end{lstlisting}
+\end{cmdbox}
+
+You should see a new folder called \texttt{venv} appear in your project directory.
+
+\textbf{Now activate the virtual environment:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+venv\Scripts\activate
+\end{lstlisting}
+\end{cmdbox}
+
+\textbf{If successful, you will see:}
+\begin{cmdbox}
+\texttt{(venv)} before your command prompt
+\end{cmdbox}
+
+\subsubsection{On macOS:}
+
+\textbf{In Terminal, type:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python3 -m venv venv
+\end{lstlisting}
+\end{cmdbox}
+
+You should see a new folder called \texttt{venv} appear in your project directory.
+
+\textbf{Now activate the virtual environment:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+source venv/bin/activate
+\end{lstlisting}
+\end{cmdbox}
+
+\textbf{If successful, you will see:}
+\begin{cmdbox}
+\texttt{(venv)} before your command prompt
+\end{cmdbox}
+
+\subsection{Important: Activate Virtual Environment Every Time}
+
+Whenever you come back to work on this project, you must activate the virtual environment first:
+
+\textbf{On Windows:}
+\begin{cmdbox}
+\texttt{venv\textbackslash Scripts\textbackslash activate}
+\end{cmdbox}
+
+\textbf{On macOS:}
+\begin{cmdbox}
+\texttt{source venv/bin/activate}
+\end{cmdbox}
+
+\newpage
+
+% Step 3: Install Dependencies
+\section{Step 3: Install Required Python Packages}
+
+Your project needs several Python libraries (packages) to work. We will install all of them at once.
+
+\subsection{Understanding the Requirements}
+
+The file \texttt{requirements.txt} contains a list of all the Python packages your project needs:
+
+\begin{itemize}
+    \item \textbf{playwright} --- Controls a web browser automatically
+    \item \textbf{openai} --- Connects to OpenAI's artificial intelligence
+    \item \textbf{python-dotenv} --- Manages secret configuration settings
+    \item \textbf{requests} --- Downloads web pages
+    \item \textbf{pydantic} --- Checks that data is valid
+    \item \textbf{aiohttp} --- Handles internet communication
+\end{itemize}
+
+\subsection{Install All Packages}
+
+\textbf{Make sure your virtual environment is activated (you should see \texttt{(venv)} in your prompt)}
+
+\textbf{On Windows or macOS, type:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+pip install -r requirements.txt
+\end{lstlisting}
+\end{cmdbox}
+
+\textbf{What happens:}
+\begin{itemize}
+    \item This command reads the \texttt{requirements.txt} file
+    \item It downloads each package from the internet
+    \item It installs each package into your virtual environment
+    \item This usually takes 2--3 minutes
+\end{itemize}
+
+\textbf{You will see lots of text scrolling by. This is normal.}
+
+\textbf{When it finishes, you should see:} \texttt{Successfully installed...}
+
+\newpage
+
+% Step 4: Install Playwright Browser
+\section{Step 4: Install Playwright Browser}
+
+The automation tool needs a web browser to control. We'll install Chromium (a browser similar to Google Chrome).
+
+\subsection{What Is Chromium?}
+
+Chromium is an open-source web browser. Playwright will use Chromium to visit websites automatically.
+
+\subsection{Install Chromium}
+
+\textbf{On Windows or macOS, type:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+playwright install chromium
+\end{lstlisting}
+\end{cmdbox}
+
+\textbf{What happens:}
+\begin{itemize}
+    \item Downloads Chromium browser files (approximately 100 MB)
+    \item Installs them into your computer
+    \item Takes 2--5 minutes depending on internet speed
+\end{itemize}
+
+\textbf{When it finishes, you should see:} \texttt{Downloaded to...}
+
+\subsection{If You Get Errors on macOS}
+
+If you see errors about missing system dependencies, also type:
+
+\begin{cmdbox}
+\begin{lstlisting}
+playwright install-deps chromium
+\end{lstlisting}
+\end{cmdbox}
+
+Then run:
+
+\begin{cmdbox}
+\begin{lstlisting}
+playwright install chromium
+\end{lstlisting}
+\end{cmdbox}
+
+\newpage
+
+% Step 5: Get OpenAI API Key
+\section{Step 5: Get Your OpenAI API Key}
+
+This tool uses artificial intelligence from OpenAI to detect form fields. To use this, you need an API key.
+
+\subsection{What Is an API Key?}
+
+An API key is like a password that allows our tool to use OpenAI's service. Think of it as a special ID card that proves you have permission to use the service.
+
+\subsection{Get Your API Key (Step-by-Step with Pictures)}
+
+\textbf{Step 1: Go to the website}
+\begin{enumerate}
+    \item Open your web browser (Chrome, Safari, Firefox, etc.)
+    \item Go to: \url{https://platform.openai.com/api-keys}
+\end{enumerate}
+
+\textbf{Step 2: Sign in or create account}
+\begin{enumerate}
+    \item Click the \texttt{Sign up} or \texttt{Log in} button
+    \item If you don't have an account, create one (it's free)
+    \item Enter your email address
+    \item Verify your email
+    \item Set a password
+\end{enumerate}
+
+\textbf{Step 3: Create API Key}
+\begin{enumerate}
+    \item Once you're logged in, you'll see a page with API keys
+    \item Look for a button that says \texttt{+ Create new secret key}
+    \item Click on it
+\end{enumerate}
+
+\textbf{Step 4: Copy Your Key}
+\begin{enumerate}
+    \item A new key will appear (it looks like: \texttt{sk-proj-XXXXXXXXXXXXX...})
+    \item The key is very long (50+ characters)
+    \item Click the copy button (usually a small icon next to the key)
+    \item Your key is now copied to your clipboard
+\end{enumerate}
+
+\subsection{Important Security Warning}
+
+\begin{warningbox}
+\textbf{IMPORTANT:} Never share your API key with anyone. Treat it like a password.
+
+If you accidentally share it:
+\begin{enumerate}
+    \item Go back to the OpenAI website
+    \item Delete the exposed key
+    \item Create a new one
+\end{enumerate}
+\end{warningbox}
+
+\newpage
+
+% Step 6: Create .env File
+\section{Step 6: Create the Configuration File (.env)}
+
+The configuration file is where we store settings, including your API key.
+
+\subsection{What Is a .env File?}
+
+\texttt{.env} stands for ``environment'' file. It contains settings that control how your tool runs. It's a special file that stores secret information (like your API key) without putting it in your code.
+
+\subsection{Create the .env File}
+
+\subsubsection{On Windows:}
+
+\begin{enumerate}
+    \item Open Notepad
+    \begin{itemize}
+        \item Press Windows Key, type \texttt{Notepad}, press Enter
+        \item Or: Open File Explorer $\rightarrow$ Right-click $\rightarrow$ New $\rightarrow$ Text Document
+    \end{itemize}
+    
+    \item Copy and paste the following text into Notepad:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+# REQUIRED: Your OpenAI API Key
+OPENAI_API_KEY=sk-proj-YOUR_KEY_HERE_REPLACE_THIS
+
+# OpenAI Model
+OPENAI_MODEL=gpt-4-vision-preview
+
+# Browser Settings
+HEADLESS=true
+TIMEOUT=30000
+WAIT_FOR_LOAD=5000
+
+# Rate Limiting
+MIN_DELAY_BETWEEN_REQUESTS=2
+MAX_RETRIES=3
+
+# Logging
+LOG_LEVEL=INFO
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Replace \texttt{sk-proj-YOUR\_KEY\_HERE\_REPLACE\_THIS} with your actual API key
+    \begin{itemize}
+        \item Find the key you copied earlier
+        \item Paste it to replace \texttt{sk-proj-YOUR\_KEY\_HERE\_REPLACE\_THIS}
+    \end{itemize}
+    
+    \item Click \texttt{File} $\rightarrow$ \texttt{Save As}
+    \item In the filename field, type: \texttt{.env}
+    \item Make sure you're saving in your project folder (the \texttt{newsletter\_scraper} folder)
+    \item Click \texttt{Save}
+\end{enumerate}
+
+\subsubsection{On macOS:}
+
+\begin{enumerate}
+    \item Open Terminal
+    \item Type this command to open the text editor:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+nano .env
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item A text editor will open in Terminal
+    \item Type or paste the following configuration:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+# REQUIRED: Your OpenAI API Key
+OPENAI_API_KEY=sk-proj-YOUR_KEY_HERE_REPLACE_THIS
+
+# OpenAI Model
+OPENAI_MODEL=gpt-4-vision-preview
+
+# Browser Settings
+HEADLESS=true
+TIMEOUT=30000
+WAIT_FOR_LOAD=5000
+
+# Rate Limiting
+MIN_DELAY_BETWEEN_REQUESTS=2
+MAX_RETRIES=3
+
+# Logging
+LOG_LEVEL=INFO
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Replace \texttt{sk-proj-YOUR\_KEY\_HERE\_REPLACE\_THIS} with your actual API key
+    \item Press \texttt{Ctrl+X} (or \texttt{Control+X})
+    \item When asked ``Save modified buffer?'', type \texttt{y} and press Enter
+    \item Press Enter again to confirm the filename
+\end{enumerate}
+
+\subsection{Understanding Configuration Settings}
+
+Here's what each setting means:
+
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Setting} & \textbf{Value} & \textbf{Meaning} \\
+\hline
+OPENAI\_API\_KEY & \texttt{sk-...} & Your API key for AI \\
+\hline
+OPENAI\_MODEL & \texttt{gpt-4-vision-preview} & AI model to use \\
+\hline
+HEADLESS & \texttt{true} or \texttt{false} & Hide browser window? \\
+\hline
+TIMEOUT & \texttt{30000} & Max wait time (milliseconds) \\
+\hline
+WAIT\_FOR\_LOAD & \texttt{5000} & Wait after page loads \\
+\hline
+MIN\_DELAY & \texttt{2} & Seconds between requests \\
+\hline
+MAX\_RETRIES & \texttt{3} & Retry attempts \\
+\hline
+LOG\_LEVEL & \texttt{INFO} & How much detail to log \\
+\hline
+\end{tabular}
+\end{center}
+
+\newpage
+
+% Step 7: Verify Installation
+\section{Step 7: Verify Everything Works}
+
+Let's test that everything is installed correctly.
+
+\subsection{Test Your Setup}
+
+\textbf{On Windows or macOS, type:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py config
+\end{lstlisting}
+\end{cmdbox}
+
+\textbf{If successful, you will see:}
+
+\begin{successbox}
+\begin{lstlisting}
+Current Configuration:
+--------------------------------------------------
+headless                       True
+timeout                        30000
+wait_for_load                  5000
+min_delay                      2
+max_retries                    3
+--------------------------------------------------
+Log Level: INFO
+OpenAI API Key: ✓ Set
+\end{lstlisting}
+\end{successbox}
+
+\textbf{If you see \texttt{OpenAI API Key: ✗ Not Set}:}
+\begin{enumerate}
+    \item Your .env file is not in the right place
+    \item Or your API key is not correctly entered
+    \item Check that .env is in your \texttt{newsletter\_scraper} folder
+    \item Check that there are no extra spaces in your API key
+\end{enumerate}
+
+\newpage
+
+% Step 8: Prepare Data
+\section{Step 8: Prepare Your Data Files}
+
+Now we need to tell the tool which websites to visit and whose information to use.
+
+\subsection{Option A: Create Example Files (Quick Start)}
+
+If you just want to test the tool quickly, use example files:
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py init
+\end{lstlisting}
+\end{lstlisting}
+\end{cmdbox}
+
+This creates two example files:
+\begin{itemize}
+    \item \texttt{data/subscribers.json} --- Example people
+    \item \texttt{data/urls.json} --- Example websites
+\end{itemize}
+
+Then skip to Section~\ref{sec:running}.
+
+\subsection{Option B: Create Your Own Data Files}
+
+If you want to customize the data, follow these steps.
+
+\subsubsection{Create subscribers.json (List of People)}
+
+This file contains the names, emails, and companies of people who will sign up.
+
+\textbf{On Windows:}
+\begin{enumerate}
+    \item Open Notepad
+    \item Copy and paste this content:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+[
+  {
+    "name": "John Doe",
+    "email": "john.doe@company.com",
+    "company": "Acme Corporation"
+  },
+  {
+    "name": "Jane Smith",
+    "email": "jane.smith@company.com",
+    "company": "Tech Solutions"
+  },
+  {
+    "name": "Robert Johnson",
+    "email": "robert@company.com",
+    "company": "Global Industries"
+  }
+]
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Modify the information:
+    \begin{itemize}
+        \item Replace names with real names
+        \item Replace emails with real email addresses
+        \item Replace company names with real companies
+        \item You can add more people by copying the pattern
+    \end{itemize}
+    
+    \item Click \texttt{File} $\rightarrow$ \texttt{Save As}
+    \item Filename: \texttt{subscribers.json}
+    \item Location: Your project folder, in a \texttt{data} subfolder
+    \begin{itemize}
+        \item Create the \texttt{data} folder if it doesn't exist
+        \item Path should be: \texttt{newsletter\_scraper\textbackslash data\textbackslash subscribers.json}
+    \end{itemize}
+\end{enumerate}
+
+\textbf{On macOS:}
+
+\begin{enumerate}
+    \item Open Terminal
+    \item Type:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+nano data/subscribers.json
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Paste the content shown above
+    \item Press \texttt{Ctrl+X}, type \texttt{y}, press Enter
+\end{enumerate}
+
+\subsubsection{Create urls.json (List of Websites)}
+
+This file contains the website addresses where you want to sign up for newsletters.
+
+\textbf{On Windows:}
+\begin{enumerate}
+    \item Open Notepad
+    \item Copy and paste this content:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+[
+  "https://example.com/newsletter",
+  "https://blog.medium.com/subscribe",
+  "https://company.io/email-signup"
+]
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Replace the example URLs with real website URLs
+    \item Each URL should have a newsletter signup form
+    \item Click \texttt{File} $\rightarrow$ \texttt{Save As}
+    \item Filename: \texttt{urls.json}
+    \item Location: \texttt{newsletter\_scraper\textbackslash data\textbackslash urls.json}
+\end{enumerate}
+
+\textbf{On macOS:}
+
+\begin{enumerate}
+    \item Open Terminal
+    \item Type:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+nano data/urls.json
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Paste the content shown above, with your URLs
+    \item Press \texttt{Ctrl+X}, type \texttt{y}, press Enter
+\end{enumerate}
+
+\subsection{Tips for Finding Newsletter URLs}
+
+\begin{itemize}
+    \item Look for a ``Newsletter'', ``Subscribe'', or ``Email Signup'' link
+    \item These are usually at the bottom of the page (in the footer)
+    \item Common URL patterns: \texttt{/subscribe}, \texttt{/newsletter}, \texttt{/email-signup}
+    \item Visit the website first to make sure there is a signup form
+\end{itemize}
+
+\newpage
+
+% Step 9: Running the Application
+\section{Step 9: Run the Tool}
+\label{sec:running}
+
+Now we're ready to run the actual tool!
+
+\subsection{Important: Activate Virtual Environment}
+
+Before running anything, make sure your virtual environment is activated. You should see \texttt{(venv)} at the beginning of your command prompt.
+
+\textbf{If you don't see \texttt{(venv)}:}
+
+\textbf{On Windows:}
+\begin{cmdbox}
+\texttt{venv\textbackslash Scripts\textbackslash activate}
+\end{cmdbox}
+
+\textbf{On macOS:}
+\begin{cmdbox}
+\texttt{source venv/bin/activate}
+\end{cmdbox}
+
+\subsection{Option 1: Test with a Single Website (Recommended First Step)}
+
+Let's test with just one person and one website first.
+
+\textbf{On Windows or macOS, type exactly:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py single -url "https://example.com/subscribe" 
+-n "Test User" -e "test@example.com" --ai
+\end{lstlisting}
+\end{cmdbox}
+
+\textbf{Breaking down this command:}
+
+\begin{itemize}
+    \item \texttt{python} --- Run Python
+    \item \texttt{cli.py} --- Run this file
+    \item \texttt{single} --- Process one URL
+    \item \texttt{-url} --- The website to visit
+    \item \texttt{-n} --- Name of the person
+    \item \texttt{-e} --- Email address
+    \item \texttt{--ai} --- Use artificial intelligence to detect forms
+\end{itemize}
+
+\textbf{What happens:}
+\begin{enumerate}
+    \item Tool opens a browser (in background)
+    \item Visits the website
+    \item Takes a screenshot of the form
+    \item Uses AI to find the name, email, and other fields
+    \item Fills in the form
+    \item Submits it
+    \item Reports success or failure
+\end{enumerate}
+
+\textbf{Change:} Replace \texttt{https://example.com/subscribe} with a real website
+
+\subsection{Option 2: Process Multiple Websites (Batch Mode)}
+
+Once testing works, process all your data at once:
+
+\textbf{On Windows or macOS, type:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py batch -u data/urls.json -s data/subscribers.json --ai
+\end{lstlisting}
+\end{cmdbox}
+
+\textbf{Breaking down this command:}
+
+\begin{itemize}
+    \item \texttt{batch} --- Process multiple entries
+    \item \texttt{-u data/urls.json} --- File with website URLs
+    \item \texttt{-s data/subscribers.json} --- File with people
+    \item \texttt{--ai} --- Use AI form detection
+\end{itemize}
+
+\textbf{What happens:}
+\begin{enumerate}
+    \item Tool reads all URLs from \texttt{urls.json}
+    \item Tool reads all subscribers from \texttt{subscribers.json}
+    \item For each person and each URL, it tries to sign them up
+    \item Reports success/failure for each attempt
+    \item Saves results to a file
+\end{enumerate}
+
+\subsection{Optional: Add Screenshots (For Debugging)}
+
+If form detection isn't working, save screenshots:
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py batch -u data/urls.json -s data/subscribers.json 
+--ai --screenshots
+\end{lstlisting}
+\end{cmdbox}
+
+This saves images of each form to the \texttt{screenshots/} folder so you can see what the tool sees.
+
+\newpage
+
+% Step 10: Understanding Results
+\section{Step 10: Understand the Results}
+
+After running the tool, check where the results are saved.
+
+\subsection{Console Output}
+
+When the tool finishes, you'll see a summary in your terminal:
+
+\begin{cmdbox}
+\begin{lstlisting}
+======================================================
+SUBSCRIPTION PROCESSING SUMMARY
+======================================================
+
+✓ john@example.com          https://example.com/subscribe
+✗ jane@example.com          https://blog.example.com/subscribe
+  └─ Error: Form not found
+
+======================================================
+Total Attempts: 2
+Successful: 1
+Failed: 1
+Success Rate: 50.0%
+======================================================
+\end{lstlisting}
+\end{cmdbox}
+
+\textbf{What this means:}
+
+\begin{itemize}
+    \item \textbf{✓} = Successful signup
+    \item \textbf{✗} = Failed signup
+    \item Numbers show how many succeeded and failed
+    \item Success Rate shows the percentage
+\end{itemize}
+
+\subsection{Log File}
+
+For detailed information about what happened, check:
+
+\textbf{Location:} \texttt{logs/scraper.log}
+
+\textbf{How to view on Windows:}
+\begin{cmdbox}
+\texttt{type logs\textbackslash scraper.log}
+\end{cmdbox}
+
+\textbf{How to view on macOS:}
+\begin{cmdbox}
+\texttt{cat logs/scraper.log}
+\end{cmdbox}
+
+This file contains detailed information about every step:
+\begin{itemize}
+    \item Which forms were found
+    \item Which fields were detected
+    \item Any errors that occurred
+    \item Timestamps of each action
+\end{itemize}
+
+\subsection{Results File}
+
+All results are also saved to:
+
+\textbf{Location:} \texttt{data/subscriptions.jsonl}
+
+\textbf{How to view on Windows:}
+\begin{cmdbox}
+\texttt{type data\textbackslash subscriptions.jsonl}
+\end{cmdbox}
+
+\textbf{How to view on macOS:}
+\begin{cmdbox}
+\texttt{cat data/subscriptions.jsonl}
+\end{cmdbox}
+
+Each line is a separate result with:
+\begin{itemize}
+    \item URL that was visited
+    \item Email address that was used
+    \item Whether it succeeded
+    \item Method used (AI or heuristic)
+    \item Timestamp
+\end{itemize}
+
+\newpage
+
+% Troubleshooting
+\section{Troubleshooting: Solutions to Common Problems}
+
+\subsection{Problem 1: ``OPENAI\_API\_KEY not set''}
+
+\textbf{What it means:} Your API key isn't configured properly.
+
+\textbf{Solutions:}
+
+\begin{enumerate}
+    \item Check that you created a .env file in your project folder
+    \item Check that the .env file is in the same folder as \texttt{cli.py}
+    \item Open the .env file and check:
+    \begin{itemize}
+        \item No extra spaces around the equals sign
+        \item No quotes around the key
+        \item The full key is there
+    \end{itemize}
+    \item Try again: 
+\end{enumerate}
+
+\begin{cmdbox}
+\texttt{python cli.py config}
+\end{cmdbox}
+
+\subsection{Problem 2: ``ModuleNotFoundError: No module named 'playwright''}
+
+\textbf{What it means:} Playwright is not installed.
+
+\textbf{Solution:}
+
+\begin{cmdbox}
+\begin{lstlisting}
+pip install -r requirements.txt
+playwright install chromium
+\end{lstlisting}
+\end{cmdbox}
+
+\subsection{Problem 3: ``No such file or directory: data/urls.json''}
+
+\textbf{What it means:} Your data files don't exist in the right location.
+
+\textbf{Solutions:}
+
+\begin{enumerate}
+    \item Create example files:
+\end{enumerate}
+
+\begin{cmdbox}
+\texttt{python cli.py init}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item Or manually create them in the \texttt{data/} folder
+    \item Make sure the folder structure is correct:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+newsletter_scraper/
+  ├─ cli.py
+  ├─ .env
+  └─ data/
+      ├─ urls.json
+      └─ subscribers.json
+\end{lstlisting}
+\end{cmdbox}
+
+\subsection{Problem 4: Forms Not Being Detected}
+
+\textbf{What it means:} The AI can't find the form fields on some websites.
+
+\textbf{Solutions:}
+
+\begin{enumerate}
+    \item Make sure you're using the \texttt{--ai} flag:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py single -url "..." -n "..." -e "..." --ai
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item Increase timeout in .env:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+TIMEOUT=60000
+WAIT_FOR_LOAD=10000
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Save screenshots to see what the tool sees:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py batch -u data/urls.json -s data/subscribers.json 
+--ai --screenshots
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Check the \texttt{screenshots/} folder to see if the form is visible
+\end{enumerate}
+
+\subsection{Problem 5: ``Connection refused'' or Timeout Errors}
+
+\textbf{What it means:} Can't connect to the website.
+
+\textbf{Solutions:}
+
+\begin{enumerate}
+    \item Check your internet connection
+    \item Check that the URL is valid (visit it in your browser first)
+    \item Check if the website blocks automation
+    \item Increase timeout in .env:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+TIMEOUT=60000
+WAIT_FOR_LOAD=10000
+\end{lstlisting}
+\end{cmdbox}
+
+\subsection{Problem 6: Getting Rate-Limited by Website}
+
+\textbf{What it means:} The website is blocking your requests because they're too frequent.
+
+\textbf{Solution:} Increase the delay between requests in .env:
+
+\begin{cmdbox}
+\begin{lstlisting}
+MIN_DELAY_BETWEEN_REQUESTS=5
+\end{lstlisting}
+\end{cmdbox}
+
+Try 5 seconds or even 10 seconds between requests.
+
+\newpage
+
+% Quick Reference
+\section{Quick Reference: Essential Commands}
+
+\subsection{Setup Commands}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Command} & \textbf{What It Does} \\
+\hline
+\texttt{python --version} & Check if Python is installed \\
+\hline
+\texttt{python -m venv venv} & Create virtual environment \\
+\hline
+\texttt{venv\textbackslash Scripts\textbackslash activate} (Windows) & Activate environment \\
+\hline
+\texttt{source venv/bin/activate} (macOS) & Activate environment \\
+\hline
+\texttt{pip install -r requirements.txt} & Install all packages \\
+\hline
+\texttt{playwright install chromium} & Install browser \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Running Commands}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|p{8cm}|}
+\hline
+\textbf{Command} & \textbf{What It Does} \\
+\hline
+\texttt{python cli.py config} & Show configuration \\
+\hline
+\texttt{python cli.py init} & Create example files \\
+\hline
+\texttt{python cli.py single ...} & Process one URL \\
+\hline
+\texttt{python cli.py batch ...} & Process multiple URLs \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{View Results}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Windows} & \textbf{macOS} \\
+\hline
+\texttt{type logs\textbackslash scraper.log} & \texttt{cat logs/scraper.log} \\
+\hline
+\texttt{type data\textbackslash subscriptions.jsonl} & \texttt{cat data/subscriptions.jsonl} \\
+\hline
+\end{tabular}
+\end{table}
+
+\newpage
+
+% Common Workflows
+\section{Common Workflows: Step-by-Step Examples}
+
+\subsection{Workflow 1: Quick Test (10 Minutes)}
+
+\textbf{Goal:} Test that everything works with one website.
+
+\begin{enumerate}
+    \item Activate virtual environment
+    \item Open your terminal in the project folder
+    \item Type:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py config
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item If it says API key is set, continue
+    \item Test with a real website:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py single -url "https://example.com/subscribe" 
+-n "Test User" -e "test@example.com" --ai
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{5}
+    \item Look for success or failure message
+\end{enumerate}
+
+\subsection{Workflow 2: Subscribe Multiple People (30 Minutes)}
+
+\textbf{Goal:} Sign up 10 people to 5 newsletters automatically.
+
+\begin{enumerate}
+    \item Create \texttt{data/subscribers.json} with 10 people
+    \item Create \texttt{data/urls.json} with 5 websites
+    \item Activate virtual environment
+    \item Type:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py batch -u data/urls.json -s data/subscribers.json --ai
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{3}
+    \item Wait for completion (this will take a few minutes)
+    \item Check results in console
+    \item View detailed log: \texttt{cat logs/scraper.log}
+\end{enumerate}
+
+\subsection{Workflow 3: Debug Form Detection (20 Minutes)}
+
+\textbf{Goal:} Understand why forms aren't being detected.
+
+\begin{enumerate}
+    \item Increase timeout in .env:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+TIMEOUT=60000
+WAIT_FOR_LOAD=10000
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{1}
+    \item Run with screenshots:
+\end{enumerate}
+
+\begin{cmdbox}
+\begin{lstlisting}
+python cli.py batch -u data/urls.json -s data/subscribers.json 
+--ai --screenshots
+\end{lstlisting}
+\end{cmdbox}
+
+\begin{enumerate}
+    \setcounter{enumi}{2}
+    \item Check \texttt{screenshots/} folder
+    \item Look for images to see what the tool sees
+    \item Check \texttt{logs/scraper.log} for error messages
+\end{enumerate}
+
+\newpage
+
+% Summary
+\section{Summary: You're Ready!}
+
+Congratulations! You now have:
+
+\begin{checklist}
+    \item[\checkmark] Python installed and configured
+    \item[\checkmark] Project downloaded and set up
+    \item[\checkmark] Virtual environment created
+    \item[\checkmark] All packages installed
+    \item[\checkmark] OpenAI API key configured
+    \item[\checkmark] Data files ready
+    \item[\checkmark] Tool ready to run
+\end{checklist}
+
+\subsection{Next Steps}
+
+\begin{enumerate}
+    \item \textbf{Test first:} Run the single URL test
+    \item \textbf{Start small:} Begin with 1--2 people and websites
+    \item \textbf{Monitor costs:} Check OpenAI costs regularly
+    \item \textbf{Scale up:} Once working, process more data
+\end{enumerate}
+
+\subsection{Quick Start Command}
+
+Once everything is set up, sign up people with:
+
+\begin{cmdbox}
+\texttt{python cli.py batch -u data/urls.json -s data/subscribers.json --ai}
+\end{cmdbox}
+
+\subsection{Getting Help}
+
+If something goes wrong:
+
+\begin{enumerate}
+    \item Check the Troubleshooting section (Section~\ref{sec:troubleshooting})
+    \item Check the logs: \texttt{logs/scraper.log}
+    \item Check screenshots: \texttt{screenshots/}
+    \item Verify your .env file is correct
+\end{enumerate}
+
+\subsection{Important Reminders}
+
+\begin{warningbox}
+\begin{itemize}
+    \item Always activate your virtual environment before running
+    \item Never share your API key
+    \item Be respectful to websites (use delays)
+    \item Monitor your OpenAI costs
+    \item Test with one URL first before running batches
+\end{itemize}
+\end{warningbox}
+
+\newpage
+
+% Appendix
+\section*{Appendix: File Structure}
+
+After completing all steps, your folder should look like this:
+
+\begin{cmdbox}
+\begin{lstlisting}
+newsletter_scraper/
+├── venv/                      (virtual environment - created by you)
+├── data/
+│   ├── subscribers.json       (people to sign up)
+│   ├── urls.json             (websites to visit)
+│   └── subscriptions.jsonl    (results - auto-created)
+├── logs/
+│   └── scraper.log           (detailed logs - auto-created)
+├── screenshots/              (screenshots - auto-created)
+├── .env                      (configuration - created by you)
+├── cli.py                    (main program)
+├── config.py                 (settings)
+├── main.py                   (core logic)
+├── form_detector.py          (AI form detection)
+├── form_filler.py            (fill forms)
+├── browser_manager.py        (browser control)
+├── utils.py                  (helper functions)
+└── requirements.txt          (dependencies)
+\end{lstlisting}
+\end{cmdbox}
+
+\section*{Appendix: Getting Help}
+
+\subsection*{Documentation Files}
+
+The project includes detailed documentation:
+
+\begin{itemize}
+    \item \textbf{README.md} --- Overview and features
+    \item \textbf{ARCHITECTURE.md} --- How the system works
+    \item \textbf{SETUP.md} --- Setup instructions
+    \item \textbf{GETTING\_STARTED.md} --- Quick start guide
+\end{itemize}
+
+\subsection*{Online Resources}
+
+\begin{itemize}
+    \item Python documentation: \url{https://docs.python.org}
+    \item OpenAI API docs: \url{https://platform.openai.com/docs}
+    \item Playwright docs: \url{https://playwright.dev}
+\end{itemize}
+
+\end{document}
